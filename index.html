@@ -4,68 +4,411 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Image Gallery</title>
+    <title>Image Gallery</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>Responsive Image Gallery</h1>
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <h1>Image Gallery</h1>
+
+        <p>
+            Explore beautiful collections of Nature, Cars, Animals and Cities.
+            Click any image to preview it in fullscreen.
+        </p>
+
+    </section>
+
+    <!-- Filter Buttons -->
 
     <div class="filters">
-        <button class="active" data-filter="all">All</button>
-        <button data-filter="nature">Nature</button>
-        <button data-filter="cars">Cars</button>
-        <button data-filter="animals">Animals</button>
-        <button data-filter="city">City</button>
+
+        <button class="active" data-filter="all">
+            <i class="fa-solid fa-images"></i>
+            All
+        </button>
+
+        <button data-filter="nature">
+            <i class="fa-solid fa-leaf"></i>
+            Nature
+        </button>
+
+        <button data-filter="cars">
+            <i class="fa-solid fa-car"></i>
+            Cars
+        </button>
+
+        <button data-filter="animals">
+            <i class="fa-solid fa-paw"></i>
+            Animals
+        </button>
+
+        <button data-filter="city">
+            <i class="fa-solid fa-city"></i>
+            City
+        </button>
+
     </div>
 
-    <div class="gallery">
+    <!-- Gallery -->
+
+    <section class="gallery">
 
         <div class="image nature">
-            <img src="images/nature1.jpg" alt="">
+            <img src="https://media.istockphoto.com/id/517188688/photo/mountain-landscape.jpg?s=612x612&w=0&k=20&c=A63koPKaCyIwQWOTFBRWXj_PwCrR4cEoOw2S9Q7yVl8="
+                alt="Nature">
+
+            <div class="overlay">
+                <h3>Nature</h3>
+                <span>🔍 View</span>
+            </div>
         </div>
 
         <div class="image nature">
-            <img src="images/nature2.jpg" alt="">
-        </div>
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/049/855/771/small/nature-background-high-resolution-wallpaper-for-a-serene-and-stunning-view-free-photo.jpg"
+                alt="Butterfly">
 
-        <div class="image cars">
-            <img src="images/car1.jpg" alt="">
-        </div>
-
-        <div class="image cars">
-            <img src="images/car2.jpg" alt="">
+            <div class="overlay">
+                <h3>Nature</h3>
+                <span>🔍 View</span>
+            </div>
         </div>
 
         <div class="image animals">
-            <img src="images/animal1.jpg" alt="">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUCjufmEVyXrff_15ohl13-HRucaBL-3i94b-hfNCXeAbyDVnTaR6OkXhZ&s=10"
+                alt="pecoack">
+            <div class="overlay">
+                <h3>Animals</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image nature">
+            <img src="https://media.istockphoto.com/id/1550071750/photo/green-tea-tree-leaves-camellia-sinensis-in-organic-farm-sunlight-fresh-young-tender-bud.jpg?s=612x612&w=0&k=20&c=RC_xD5DY5qPH_hpqeOY1g1pM6bJgGJSssWYjVIvvoLw="
+                alt="Morning View">
+            <div class="overlay">
+                <h3>Nature</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image nature">
+            <img src="https://media.istockphoto.com/id/2181735944/photo/natural-mountains-landscapes.jpg?s=612x612&w=0&k=20&c=4EZdF1438jegkW3U8h0TG4JaPO_cpMMBY-MouwLlyf4="
+                alt="mountain-landscape">
+            <div class="overlay">
+                <h3>Nature</h3>
+                <span>🔍 View</span>
+            </div>
         </div>
 
         <div class="image animals">
-            <img src="images/animal2.jpg" alt="">
+            <img src="https://i.natgeofe.com/n/8fbe69e2-61b0-4d9d-8741-ac10fa3a5870/7790517_uploadsmember201292yourshot-201292-7790517jpg_e37hl7c6deusles7a5vg34a7stp3eflutfvvbpyjwjhzlmh4iziq_1600x1127.jpg"
+                alt="birds">
+        </div>
+
+        <div class="image nature">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZiVVdGU1sgyx3cWiXq0AWq0ELHQtrK0d_b-L4QqdHd_fI8-X8DU6icdc&s=10"
+                alt="Lake">
+            <div class="overlay">
+                <h3>Nature</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image animals">
+            <img src="https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3B4NzE0NDc3LWltYWdlLWt3dnhocTEzLmpwZw.jpg"
+                alt="cute dog">
+        </div>
+
+        <div class="image animals">
+            <img src="https://d1jyxxz9imt9yb.cloudfront.net/article/9782/meta_image/regular/AdobeStock_175375173_422894_reduced.jpg"
+                alt="Lion">
+            <div class="overlay">
+                <h3>Animals</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image cars">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMEvMk4vzXGFePZsS6lZAMDg525F_D6Qilc57gkoOmQ8PX0ZJDf2nDQfo&s=10"
+                alt="Bugatti">
+            <div class="overlay">
+                <h3>Cars</h3>
+                <span>🔍 View</span>
+            </div>
         </div>
 
         <div class="image city">
-            <img src="images/city1.jpg" alt="">
+            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/dashashwamedh-ghat-varanasi-uttar-pradesh-city-hero?qlt=82&ts=1726649273578"
+                alt="dashashwamedh-ghat-varanasi-uttar-pradesh-city">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image nature">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/049/855/347/small/nature-background-high-resolution-wallpaper-for-a-serene-and-stunning-view-photo.jpg"
+                alt="lotus">
+            <div class="overlay">
+                <h3>Nature</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image cars">
+            <img src="https://i.pinimg.com/736x/10/66/46/1066461b5705cbd2a4a074dfa7df12e9.jpg" alt="car">
+            <div class="overlay">
+                <h3>Cars</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image cars">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKw4dbhd7fJLoWBJwArvDeS95Akl_rWj2lEy3bPotnyg87-OsWtZ8nrQs&s=10"
+                alt="car">
+            <div class="overlay">
+                <h3>Cars</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+
+        <div class="image city">
+            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/manikarnika-ghat-city-hero?qlt=82&ts=1727959374496"
+                alt="Varanashi city">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+
+        <div class="image city">
+            <img src="https://burst.shopifycdn.com/photos/chicago-city-lights-at-night.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+                alt="Dream city">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image cars">
+            <img src="https://static-cdn.cars24.com/prod/auto-news24-cms/cars24-blog-images/2025/11/02/515a39ad-e21c-4c88-b035-d396a1febf08-best-black-cars.webp?w=356&dpr=2.625&optimize=low&format=auto&quality=50"
+                alt="car">
+            <div class="overlay">
+                <h3>Cars</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+
+        <div class="image city">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdlg3pExreCDmzGwnUlN_SNk2TWdTst6Qp3AO2VLm-ByRiyAt3QG0z39I&s=10"
+                alt=" city">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image animals">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/023/701/963/small/wild-leopard-animal-illustration-ai-generative-free-photo.jpg"
+                alt="Tendua">
+            <div class="overlay">
+                <h3>Animals</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+
+        <div class="image city">
+            <img src="https://i.ytimg.com/vi/UVORy_hUcwM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAIGCnu0_dL_FLYXEDMT29mtyq4xw"
+                alt="Dream Place">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image cars">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ61WJFZ93RVPKhOhDym8qJmcYbJyYIcDABXA6BeA4jH9L8vU_Fsm43Tas&s=10"
+                alt="car">
+            <div class="overlay">
+                <h3>Cars</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+
+        <div class="image city">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIiOZRax8LF9n5NZ3l6-Ug0s3_9FfGYmINfHgE-RUHj9P5VF0dc6ypNK0&s=10"
+                alt="Google">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image animals">
+            <img src="https://cdn.pixabay.com/photo/2016/11/29/11/57/dolphins-1869337_1280.jpg" alt="Dolphine">
+            <div class="overlay">
+                <h3>Animals</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+
+        <div class="image city">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbnpaeqPn8NRm9reidicvQYfnK6UHph-J5-E1bbjoVwQ6kCnU18uaHh8k&s=10"
+                alt="city">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image cars">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYusp2MgehxiaMyqhj46EsoBwjY2sfhE49PDDHA0SX4jXP3FQ0U2_jU-c&s=10"
+                alt="BMW">
+            <div class="overlay">
+                <h3>Cars</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image animals">
+            <img src="https://png.pngtree.com/thumb_back/fh260/background/20240914/pngtree-lion-portrait-on-savanna-mount-kilimanjaro-landscape-background-and-at-sunset-image_16210159.jpg"
+                alt="Lion">
+            <div class="overlay">
+                <h3>Animals</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+
+        <div class="image city">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs9sIdNhLYaMrlbKsZ-7nnzGNxE1LAtBE358J4WutHC1wvFPkZUbaJRdU&s=10"
+                alt="city">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+
+        <div class="image nature">
+            <img src="https://sanjosespotlight.s3.us-east-2.amazonaws.com/wp-content/uploads/2020/07/19183459/icon-2.jpg"
+                alt="nature">
+            <div class="overlay">
+                <h3>Nature</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image animals">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSKtkK_6CTkjtAonWrYUEARSSZQzr8tbSBnyAsdwuYpXKWGBYmxdWPfnbq&s=10"
+                alt="Zebra">
+            <div class="overlay">
+                <h3>Animals</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image cars">
+            <img src="https://img.magnific.com/free-photo/batmobile-concept-car-with-neon-lights_23-2151649875.jpg?semt=ais_hybrid&w=740&q=80"
+                alt="car">
+            <div class="overlay">
+                <h3>Cars</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image animals">
+            <img src="https://media.istockphoto.com/id/679868086/photo/best-friends-bunny-rabbit-and-chick-are-kissing.webp?b=1&s=612x612&w=0&k=20&c=LR5S4VS4VCj-0alFLjzKrv7JoqgrdKqdQmKESjLZqJg="
+                alt="birds">
+            <div class="overlay">
+                <h3>Animals</h3>
+                <span>🔍 View</span>
+            </div>
         </div>
 
         <div class="image city">
-            <img src="images/city2.jpg" alt="">
+            <img src="https://images.news18.com/ibnlive/uploads/2024/11/new-noida-master-plan-2041-2024-11-d1e66fba2852037777dd55a145fbe3fd-3x2.jpg"
+                alt="noida">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
         </div>
 
-    </div>
+        <div class="image animals">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/035/353/470/small/ai-generated-puppy-in-nature-on-autumn-forest-background-closeup-animal-portrait-ai-generated-photo.jpg"
+                alt="dog">
+            <div class="overlay">
+                <h3>Animals</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image city">
+            <img src="https://i.ytimg.com/vi/rMpN_Lxgfao/maxresdefault.jpg" alt="Gorakhpur">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+        <div class="image city">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9Chjr7xYN7bLrE_x7GImLcZvzD26G-NKwjEhERI75QHwFm8pdLy45uvdE&s=10"
+                alt="jaunpur city">
+            <div class="overlay">
+                <h3>City</h3>
+                <span>🔍 View</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Lightbox -->
 
     <div class="lightbox">
 
         <span class="close">&times;</span>
 
-        <button class="prev">&#10094;</button>
+        <button class="prev">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
 
-        <img id="lightbox-img">
-        <button class="next">&#10095;</button>
+        <img id="lightbox-img" alt="Preview">
+
+        <button class="next">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
 
     </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            Designed with ❤️ using HTML, CSS & JavaScript
+        </p>
+
+    </footer>
 
     <script src="script.js"></script>
 

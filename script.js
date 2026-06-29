@@ -1,113 +1,211 @@
 const filterBtns = document.querySelectorAll(".filters button");
-const images = document.querySelectorAll(".image");
+const images = document.querySelectorAll(".gallery .image");
 
 filterBtns.forEach(btn => {
 
-    btn.onclick = () => {
+    btn.addEventListener("click", () => {
 
-        document.querySelector(".active").classList.remove("active");
-
+        document.querySelector(".filters .active").classList.remove("active");
         btn.classList.add("active");
 
-        let filter = btn.dataset.filter;
+        const filter = btn.dataset.filter;
 
-        images.forEach(image => {
+        images.forEach((image, index) => {
 
-            if (filter === "all" || image.classList.contains(filter)) {
-                image.classList.remove("hide");
-            } else {
-                image.classList.add("hide");
-            }
+            image.style.opacity = "0";
+            image.style.transform = "scale(.8)";
+
+            setTimeout(() => {
+
+                if (filter === "all" || image.classList.contains(filter)) {
+
+                    image.style.display = "block";
+
+                    setTimeout(() => {
+
+                        image.style.opacity = "1";
+                        image.style.transform = "scale(1)";
+
+                    }, 50);
+
+                } else {
+
+                    image.style.display = "none";
+
+                }
+
+            }, 250);
 
         });
 
-    };
+    });
 
 });
+
+// =========================
+// LIGHTBOX
+// =========================
 
 const galleryImages = document.querySelectorAll(".gallery img");
 
 const lightbox = document.querySelector(".lightbox");
-
 const lightboxImg = document.getElementById("lightbox-img");
 
-const close = document.querySelector(".close");
-
-const next = document.querySelector(".next");
-
-const prev = document.querySelector(".prev");
+const closeBtn = document.querySelector(".close");
+const nextBtn = document.querySelector(".next");
+const prevBtn = document.querySelector(".prev");
 
 let current = 0;
 
+// Show Image
+
 function showImage(index) {
-
-    lightbox.style.display = "flex";
-
-    lightboxImg.src = galleryImages[index].src;
 
     current = index;
 
+    lightbox.style.display = "flex";
+
+    lightboxImg.style.opacity = "0";
+
+    setTimeout(() => {
+
+        lightboxImg.src = galleryImages[current].src;
+
+        lightboxImg.style.opacity = "1";
+
+    },150);
+
 }
 
-galleryImages.forEach((img, index) => {
+// Open
 
-    img.onclick = () => showImage(index);
+const imageCards = document.querySelectorAll(".image");
 
+imageCards.forEach((card, index) => {
+    card.addEventListener("click", () => {
+        showImage(index);
+    });
 });
 
-next.onclick = () => {
+// Next
+
+nextBtn.addEventListener("click",()=>{
 
     current++;
 
-    if (current >= galleryImages.length) {
+    if(current>=galleryImages.length){
 
-        current = 0;
+        current=0;
 
     }
 
     showImage(current);
 
-};
+});
 
-prev.onclick = () => {
+// Previous
+
+prevBtn.addEventListener("click",()=>{
 
     current--;
 
-    if (current < 0) {
+    if(current<0){
 
-        current = galleryImages.length - 1;
+        current=galleryImages.length-1;
 
     }
 
     showImage(current);
 
-};
+});
 
-close.onclick = () => {
+// Close
 
-    lightbox.style.display = "none";
+closeBtn.addEventListener("click",()=>{
 
-};
+    lightbox.style.display="none";
 
-lightbox.onclick = (e) => {
+});
 
-    if (e.target === lightbox) {
+// Outside Click
 
-        lightbox.style.display = "none";
+lightbox.addEventListener("click",(e)=>{
+
+    if(e.target===lightbox){
+
+        lightbox.style.display="none";
 
     }
 
-};
+});
 
-document.addEventListener("keydown", (e) => {
+// Keyboard
 
-    if (lightbox.style.display === "flex") {
+document.addEventListener("keydown",(e)=>{
 
-        if (e.key === "ArrowRight") next.click();
+    if(lightbox.style.display==="flex"){
 
-        if (e.key === "ArrowLeft") prev.click();
+        if(e.key==="ArrowRight"){
 
-        if (e.key === "Escape") close.click();
+            nextBtn.click();
+
+        }
+
+        if(e.key==="ArrowLeft"){
+
+            prevBtn.click();
+
+        }
+
+        if(e.key==="Escape"){
+
+            closeBtn.click();
+
+        }
+
+    }
+
+});
+
+// =========================
+// IMAGE STAGGER ANIMATION
+// =========================
+
+window.addEventListener("load",()=>{
+
+    images.forEach((image,index)=>{
+
+        image.style.animationDelay=`${index*0.08}s`;
+
+    });
+
+});
+
+// =========================
+// TOUCH SWIPE
+// =========================
+
+let startX=0;
+
+lightbox.addEventListener("touchstart",(e)=>{
+
+    startX=e.touches[0].clientX;
+
+});
+
+lightbox.addEventListener("touchend",(e)=>{
+
+    let endX=e.changedTouches[0].clientX;
+
+    if(startX-endX>50){
+
+        nextBtn.click();
+
+    }
+
+    if(endX-startX>50){
+
+        prevBtn.click();
 
     }
 
